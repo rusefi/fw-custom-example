@@ -2224,7 +2224,7 @@ struct engine_configuration_s {
 	 */
 	uint16_t boostControlMinMap;
 	/**
-	 * Wastegate control Solenoid, set to 'NONE' if you are using DC wastegate
+	 * @#WG_NAME#@ control Solenoid, set to 'NONE' if you are using DC @#WG_IN_SENTENCE#@
 	 * offset 466
 	 */
 	output_pin_e boostControlPin;
@@ -6260,7 +6260,7 @@ struct engine_configuration_s {
 	bool canSnifferIncludeBus : 1 {};
 	/**
 	offset 3616 bit 4 */
-	bool unusedBit_Fancy5 : 1 {};
+	bool useCustomSdLoggingProfile : 1 {};
 	/**
 	offset 3616 bit 5 */
 	bool unusedBit_Fancy6 : 1 {};
@@ -6545,13 +6545,13 @@ struct engine_configuration_s {
 	 */
 	uint8_t alignmentFill_at_3727[1] = {};
 	/**
-	 * Voltage when the wastegate is fully open
+	 * Voltage when the @#WG_IN_SENTENCE#@ is fully open
 	 * units: v
 	 * offset 3728
 	 */
 	float wastegatePositionOpenedVoltage;
 	/**
-	 * Voltage when the wastegate is closed
+	 * Voltage when the @#WG_IN_SENTENCE#@ is closed
 	 * units: v
 	 * offset 3732
 	 */
@@ -8448,7 +8448,7 @@ struct persistent_config_s {
 	 */
 	float etbBiasValues[ETB_BIAS_CURVE_LENGTH] = {};
 	/**
-	 * target Wastegate value, 0 to 100%
+	 * target @#WG_NAME#@ value, 0 to 100%
 	 * units: target DC position
 	 * offset 4488
 	 */
@@ -10112,8 +10112,16 @@ struct persistent_config_s {
 	 * offset 18292
 	 */
 	float vvtAdvDutyExhaust[VVT_ADV_OILP_SIZE] = {};
+	/**
+	 * offset 18316
+	 */
+	uint8_t sdLoggingFieldMask[SD_LOGGING_FIELD_MASK_SIZE] = {};
+	/**
+	 * offset 18572
+	 */
+	uint32_t sdLoggingSchemaId;
 };
-static_assert(sizeof(persistent_config_s) == 18316);
+static_assert(sizeof(persistent_config_s) == 18576);
 
 // end
 // this section was generated automatically by rusEFI tool config_definition-all.jar based on (unknown script) integration/rusefi_config.txt

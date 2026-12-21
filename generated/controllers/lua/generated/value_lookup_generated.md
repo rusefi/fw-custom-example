@@ -1957,6 +1957,9 @@ By default the idle solenoid is switched off whenever the engine is not turning,
 ### canSnifferIncludeBus
 Include CAN bus in trace using Elmue SLCAN prefixes (CAN1: none, CAN2: &, CAN3: $). Disable for standard SLCAN clients such as SavvyCAN or slcand. Reconnect the sniffer after changing this setting.
 
+### useCustomSdLoggingProfile
+
+
 ### gearDetectionUseOutputShaftSpeed
 Driveshaft reference for gear detection. Main Vehicle Speed uses wheel revolutions/km and final drive ratio. Output Shaft Speed reads shaft RPM directly and requires an OSS provider.
 
@@ -2033,10 +2036,10 @@ Delay before cutting fuel due to extra high oil pressure. Use this to ignore sho
 Time for the idle RPM target to ramp down from the elevated return-to-idle value (the RPM on entering idle, at most normal target + 'RPM upper limit') to the normal target. Longer duration gives a gentler, slower settle to idle. Only used when 'Ramp target on return to idle' is enabled.
 
 ### wastegatePositionOpenedVoltage
-Voltage when the wastegate is fully open
+Voltage when the @#WG_IN_SENTENCE#@ is fully open
 
 ### wastegatePositionClosedVoltage
-Voltage when the wastegate is closed
+Voltage when the @#WG_IN_SENTENCE#@ is closed
 
 ### vvlController.fuelAdderPercent
 
@@ -2465,5 +2468,8 @@ Release relief at or below target plus this value. Set below the engagement thre
 
 
 ### wizardVeTable
+
+
+### sdLoggingSchemaId
 
 

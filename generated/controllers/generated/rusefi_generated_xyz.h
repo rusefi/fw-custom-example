@@ -661,6 +661,9 @@
 #define ETB_COUNT 2
 #define ETB_HW_MAX_FREQUENCY 3000
 #define ETHERNET_PORT 29001
+#define EWG_ABBREVIATION "EWG"
+#define EWG_IN_SENTENCE "an electronic wastegate"
+#define EWG_NAME "Electronic Wastegate"
 #define fan_ac_mode_e_auto_enum 0="Disabled",2="Pressure",1="Relay"
 #define fan_ac_mode_e_Disabled 0
 #define fan_ac_mode_e_enum "Disabled", "Relay", "Pressure"
@@ -760,6 +763,7 @@
 #define GAUGE_NAME_CLT "CLT"
 #define GAUGE_NAME_CPU_TEMP "ECU: CPU Temperature"
 #define GAUGE_NAME_CURRENT_GEAR "TCU: Current Gear"
+#define GAUGE_NAME_DC_WG_POSITION "DC: wastegatePosition"
 #define GAUGE_NAME_DEBUG_F1 "debug f1"
 #define GAUGE_NAME_DEBUG_F2 "debug f2: iTerm"
 #define GAUGE_NAME_DEBUG_F3 "debug f3: prevError"
@@ -1568,7 +1572,7 @@
 #define pedalSensor_NAME "Accelerator pedal"
 #define pedalToTpsTbl_NAME "ETB pedal target"
 #define PERCENT_TRIM_BYTE_PACKING_DIV 0.02
-#define persistent_config_s_size 18316
+#define persistent_config_s_size 18576
 #define pid_s_size 20
 #define pin_input_mode_e_auto_enum 0="PI_DEFAULT",4="PI_INVERTED_DEFAULT",6="PI_INVERTED_PULLDOWN",5="PI_INVERTED_PULLUP",2="PI_PULLDOWN",1="PI_PULLUP"
 #define pin_input_mode_e_PI_DEFAULT 0
@@ -1640,6 +1644,7 @@
 #define sd_log_state_e_SD_LOG_UNCONDITIONAL 3
 #define sd_log_state_e_SD_LOG_WAIT_COND 7
 #define sd_log_state_e_SD_LOG_WAIT_RPM 6
+#define SD_LOGGING_FIELD_MASK_SIZE 256
 #define SDLoggerMode_auto_enum 0="None",4="Dtc",1="Mlg",2="ToothBin",3="ToothCsv"
 #define SDLoggerMode_Dtc 4
 #define SDLoggerMode_enum "Off", "Full MLG", "Trigger bin", "Trigger CSV", "DTC Freeze Frame"
@@ -1688,7 +1693,7 @@
 #define show_default_engine_type false
 #define show_tcu_gauges false
 #define show_vvt_output_pin true
-#define SIGNATURE_HASH 3737291960
+#define SIGNATURE_HASH 2470945739
 #define SIMULATOR_TUNE_BIN_FILE_NAME "generated/simulator_tune_image.bin"
 #define SIMULATOR_TUNE_BIN_FILE_NAME_PREFIX "generated/simulator_tune_image"
 #define SIMULATOR_TUNE_BIN_FILE_NAME_SUFFIX ".bin"
@@ -1781,7 +1786,7 @@
 #define torqueReductionActivationMode_e_TORQUE_REDUCTION_BUTTON 0
 #define torqueReductionActivationMode_e_TORQUE_REDUCTION_CLUTCH_DOWN_SWITCH 2
 #define torqueReductionActivationMode_e_TORQUE_REDUCTION_CLUTCH_UP_SWITCH 3
-#define TOTAL_CONFIG_SIZE 18316
+#define TOTAL_CONFIG_SIZE 18576
 #define TPS_2_BYTE_PACKING_MULT 100
 #define TPS_ACCEL_UNITS "ms/frac"
 #define TPS_PPS_TOO_HIGH_THRESHOLD 110
@@ -1949,6 +1954,8 @@
 #define ts_14_command_TS_ETB_STOP_AUTOTUNE 0x10
 #define ts_14_command_TS_EWG_AUTOCAL_0 0x1E
 #define ts_14_command_TS_EWG_AUTOCAL_0_FAST 0x1F
+#define ts_14_command_TS_EWG_START_AUTOTUNE 0x27
+#define ts_14_command_TS_EWG_STOP_AUTOTUNE 0x28
 #define ts_14_command_TS_EXTERNAL_TRIGGER_STIMULATOR_ENABLE 0x13
 #define ts_14_command_TS_GRAB_PEDAL_UP 6
 #define ts_14_command_TS_GRAB_PEDAL_WOT 7
@@ -2062,7 +2069,7 @@
 #define TS_PAGE_CRC_CHECK "k%2i%2o%2c", "k%2i%2o%2c", "k%2i%2o%2c", "k%2i%2o%2c", "k%2i%2o%2c"
 #define TS_PAGE_IDENTIFIERS "\x00\x00", "\x00\x01", "\x00\x02", "\x00\x03", "\x00\x04"
 #define TS_PAGE_READ_COMMANDS "R%2i%2o%2c", "R%2i%2o%2c", "R%2i%2o%2c", "R%2i%2o%2c", "R%2i%2o%2c"
-#define TS_PAGE_SIZES 18316, 256, 2048, 1268, 8000
+#define TS_PAGE_SIZES 18576, 256, 2048, 1268, 8000
 #define TS_PAGE_VALUE_WRITE "C%2i%2o%2c%v", "C%2i%2o%2c%v", "C%2i%2o%2c%v", "C%2i%2o%2c%v", "C%2i%2o%2c%v"
 #define TS_PERF_TRACE_BEGIN '_'
 #define TS_PERF_TRACE_BEGIN_char _
@@ -2357,7 +2364,7 @@
 #define ts_show_wbo_canbus_set_index true
 #define ts_show_wbo_canbus_set_type false
 #define ts_show_wot_enrichment true
-#define TS_SIGNATURE "rusEFI main.2026.12.19.xyz.3737291960"
+#define TS_SIGNATURE "rusEFI main.2026.12.21.xyz.2470945739"
 #define TS_SIMULATE_CAN '>'
 #define TS_SIMULATE_CAN_char >
 #define TS_TEST_COMMAND 't'
@@ -2371,6 +2378,9 @@
 #define TsCalMode_EtbKd 5
 #define TsCalMode_EtbKi 4
 #define TsCalMode_EtbKp 3
+#define TsCalMode_EwgKd 18
+#define TsCalMode_EwgKi 17
+#define TsCalMode_EwgKp 16
 #define TsCalMode_EwgPosMax 14
 #define TsCalMode_EwgPosMin 15
 #define TsCalMode_None 0
@@ -2479,5 +2489,8 @@
 #define WARNING_BUFFER_SIZE 120
 #define wbo_s_size 8
 #define WE_SECTION_FILE "tunerstudio/WueAnalyze.ini"
+#define WG_ABBREVIATION "WG"
+#define WG_IN_SENTENCE "wastegate"
+#define WG_NAME "Wastegate"
 #define WOT_ENRICHMENT_SIZE 8
 #define WWAE_TABLE_SIZE 8
